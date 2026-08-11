@@ -1,0 +1,332 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    /* Background Image */
+    background-image: url("clock-bg1.png");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    transition: 1s ease;
+}
+
+
+/* =========================
+   DARK OVERLAY
+========================= */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0, 0, 0, 0.30);
+
+    z-index: 0;
+}
+
+
+/* =========================
+   CLOCK CARD
+========================= */
+
+.clock {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(92%, 560px);
+
+    padding: 45px 25px;
+
+    text-align: center;
+
+    color: white;
+
+    background:
+        rgba(10, 20, 45, 0.42);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.35);
+
+    border-radius: 30px;
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+
+        0 20px 60px
+        rgba(0, 0, 0, 0.50),
+
+        inset 0 0 30px
+        rgba(255, 255, 255, 0.08);
+
+    animation:
+        float 4s ease-in-out infinite;
+}
+
+
+/* =========================
+   FLOAT ANIMATION
+========================= */
+
+@keyframes float {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            translateY(-8px);
+    }
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+h1 {
+
+    margin-bottom: 20px;
+
+    font-size:
+        clamp(25px, 5vw, 35px);
+
+    letter-spacing: 5px;
+
+    text-transform: uppercase;
+
+    color: white;
+
+    text-shadow:
+
+        0 0 10px #00eaff,
+
+        0 0 25px #00eaff,
+
+        0 0 40px #00eaff;
+}
+
+
+/* =========================
+   TIME
+========================= */
+
+#time {
+
+    font-size:
+        clamp(38px, 9vw, 70px);
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+
+    color: white;
+
+    text-shadow:
+
+        0 0 5px #00eaff,
+
+        0 0 15px #00eaff,
+
+        0 0 30px #00eaff,
+
+        0 0 55px #00eaff;
+}
+
+
+/* =========================
+   DATE
+========================= */
+
+#date {
+
+    margin-top: 22px;
+
+    font-size:
+        clamp(17px, 4vw, 22px);
+
+    color: #f1f5f9;
+
+    text-shadow:
+
+        0 0 8px
+        rgba(255, 255, 255, 0.8);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+
+    margin-top: 28px;
+
+    font-size: 15px;
+
+    color: #e5e7eb;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   DAY THEME
+========================= */
+
+body.day .clock {
+
+    background:
+        rgba(255, 255, 255, 0.22);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.45);
+
+    box-shadow:
+
+        0 20px 60px
+        rgba(0, 0, 0, 0.30),
+
+        inset 0 0 30px
+        rgba(255, 255, 255, 0.15);
+}
+
+
+body.day h1 {
+
+    text-shadow:
+
+        0 0 10px #0284c7,
+
+        0 0 25px #0284c7,
+
+        0 0 40px #0284c7;
+}
+
+
+body.day #time {
+
+    text-shadow:
+
+        0 0 5px #0284c7,
+
+        0 0 15px #0284c7,
+
+        0 0 30px #0284c7,
+
+        0 0 55px #0284c7;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 500px) {
+
+    .clock {
+
+        width: 94%;
+
+        padding:
+            35px 15px;
+
+        border-radius: 25px;
+    }
+
+
+    h1 {
+
+        font-size: 24px;
+
+        letter-spacing: 3px;
+    }
+
+
+    #time {
+
+        font-size: 36px;
+
+        letter-spacing: 1px;
+    }
+
+
+    #date {
+
+        font-size: 17px;
+
+        line-height: 1.5;
+    }
+
+
+    .footer {
+
+        font-size: 13px;
+    }
+}
+
+
+/* =========================
+   VERY SMALL SCREEN
+========================= */
+
+@media (max-width: 350px) {
+
+    #time {
+
+        font-size: 29px;
+    }
+
+
+    h1 {
+
+        font-size: 21px;
+    }
+}
